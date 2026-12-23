@@ -119,3 +119,41 @@ h2[style*="font-size:36px"]{font-size:clamp(25px,4.8vw,36px)!important}
   .staff-profile dl{grid-template-columns:1fr;gap:2px;text-align:left}
   .staff-profile dd{margin-bottom:10px}
 }
+/* ===== 余白を詰める調整（元に戻すときは、ここから下を全部消す） ===== */
+/* セクション上下の余白 */
+section[style*="padding:88px"],section[style*="padding:96px"]{padding-top:52px!important;padding-bottom:56px!important}
+.page{padding:52px 0 60px}
+/* 見出しまわり */
+section [style*="text-align:center;margin-bottom:4"]{margin-bottom:26px!important}
+.sec-head{margin-bottom:28px}
+h2[style*="font-size:36px"]{font-size:clamp(24px,4.4vw,32px)!important;margin:0 0 6px!important;line-height:1.6}
+section [style*="text-align:center;margin-bottom:4"] p{margin-top:4px!important}
+/* 理念カード：番号を左、文章を右に並べる */
+[style*="padding:40px 40px 44px"]{display:grid;grid-template-columns:auto 1fr;column-gap:28px;align-content:center;padding:28px 34px 30px!important}
+[style*="padding:40px 40px 44px"] > :first-child{grid-row:1 / span 2;align-self:center}
+[style*="padding:40px 40px 44px"] > :nth-child(2){margin:0 0 4px!important}
+/* お知らせ */
+.news-row{padding:15px 0}
+/* 社名の由来 */
+section [style*="line-height:2.1"]{line-height:1.95!important}
+section [style*="line-height:2.1"] p:not(:last-child){margin-bottom:12px!important}
+/* 特色カード */
+[style*="padding:32px 34px"]{padding:24px 28px!important}
+/* 採用・VALUE */
+[style*="padding:48px 44px"][style*="min-height:300px"]{min-height:0!important;padding:32px 36px!important;gap:20px!important}
+/* 資料ダウンロード：PCは2列 */
+[style*="max-width:860px"]:has(> [style*="flex-direction:column;gap:12px"]){max-width:1080px!important}
+[style*="flex-direction:column;gap:12px"]{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+[style*="flex-direction:column;gap:12px"] > a{padding:12px 24px!important}
+/* フッター */
+footer[style*="padding:64px"]{padding:40px 0 24px!important}
+footer [style*="margin-top:40px"]{margin-top:24px!important;padding-top:14px!important}
+@media (max-width:640px){
+  section[style*="padding:88px"],section[style*="padding:96px"]{padding-top:40px!important;padding-bottom:44px!important}
+  .page{padding:40px 0 48px!important}
+  [style*="padding:40px 40px 44px"]{padding:20px 22px!important;column-gap:14px;align-items:center}
+  [style*="padding:40px 40px 44px"] > :first-child{grid-row:1}
+  [style*="padding:40px 40px 44px"] > :nth-child(3){grid-column:1 / -1;margin-top:6px!important}
+  [style*="padding:32px 34px"]{padding:18px!important}
+  [style*="padding:48px 44px"][style*="min-height:300px"]{padding:24px 22px!important}
+}
