@@ -119,6 +119,7 @@ h2[style*="font-size:36px"]{font-size:clamp(25px,4.8vw,36px)!important}
   .staff-profile dl{grid-template-columns:1fr;gap:2px;text-align:left}
   .staff-profile dd{margin-bottom:10px}
 }
+
 /* ===== 余白を詰める調整（元に戻すときは、ここから下を全部消す） ===== */
 /* セクション上下の余白 */
 section[style*="padding:88px"],section[style*="padding:96px"]{padding-top:52px!important;padding-bottom:56px!important}
