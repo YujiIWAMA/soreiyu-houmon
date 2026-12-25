@@ -158,3 +158,56 @@ footer [style*="margin-top:40px"]{margin-top:24px!important;padding-top:14px!imp
   [style*="padding:32px 34px"]{padding:18px!important}
   [style*="padding:48px 44px"][style*="min-height:300px"]{padding:24px 22px!important}
 }
+
+/* ===== スマホ：番号パネルをコンパクトに（core.html / values.html 用） =====
+   画面幅640px以下のときだけ効きます。PC表示は変わりません。 */
+@media (max-width:640px){
+  /* 中核となる取り組み：番号と英語見出しを横並びに */
+  [style*="min-height:260px"]{min-height:0!important;padding:16px 20px!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;gap:14px!important}
+  [style*="min-height:260px"] > div:first-child{font-size:44px!important}
+  [style*="min-height:260px"] > div:last-child{font-size:12px!important;letter-spacing:.2em!important}
+  [style*="padding:44px 48px"]{padding:20px 20px 24px!important}
+  [style*="padding:44px 48px"] h2{margin-bottom:8px!important}
+  [style*="padding:44px 48px"] p{line-height:1.85!important}
+  [style*="flex-direction:column;gap:32px"]{gap:18px!important}
+
+  /* バリュー：番号を左、タイトルを右に */
+  [style*="padding:40px 36px"]{display:grid!important;grid-template-columns:auto 1fr;column-gap:16px;row-gap:0;align-items:center;padding:16px 20px!important}
+  [style*="padding:40px 36px"] > div:nth-child(1){grid-row:1 / 3;font-size:44px!important}
+  [style*="padding:40px 36px"] > div:nth-child(2){grid-column:2;font-size:19px!important;line-height:1.3!important}
+  [style*="padding:40px 36px"] > div:nth-child(3){grid-column:2;font-size:13px!important}
+  [style*="padding:40px 44px"]{padding:18px 20px 22px!important;gap:12px!important}
+  [style*="padding:40px 44px"] p{line-height:1.85!important}
+  [style*="flex-direction:column;gap:28px"]{gap:16px!important}
+}
+
+/* ===== ご相談・アクセス（トップのバナー直下） ===== */
+.contact{background:#F3E8DA;padding:32px 0 36px;scroll-margin-top:8px}
+.contact-wrap{max-width:1080px;margin:0 auto;padding:0 24px;display:flex;flex-wrap:wrap;gap:24px}
+.contact-card{flex:1 1 440px;box-sizing:border-box;background:#FFFFFF;border-radius:20px;padding:28px 32px}
+.contact-card h2{margin:0;font-family:'Noto Serif JP',serif;font-size:clamp(21px,3vw,26px);line-height:1.5}
+.contact-lead{margin:6px 0 16px;font-size:15px}
+.contact-tel{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 16px;padding:10px 16px;border-radius:999px;background:#4F5C41;text-decoration:none}
+.contact-tel,.contact-tel:hover{color:#FFFFFF}
+.contact-tel span{font-size:14px;font-weight:700}
+.contact-tel strong{font-size:clamp(28px,4vw,36px);line-height:1.5;letter-spacing:.02em;white-space:nowrap}
+.contact-card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:18px 0 0;font-size:15px}
+.contact-card dt{font-weight:700;color:#A64A50}
+.contact-card dd{margin:0}
+.contact-map{flex:1 1 440px;display:flex;flex-direction:column;gap:10px}
+.contact-map iframe{flex:1;width:100%;min-height:260px;border:0;border-radius:20px;background:#DCE5D5}
+.contact-map a{text-align:center;padding:8px;border:2px solid #4F5C41;border-radius:999px;font-weight:700;text-decoration:none}
+
+/* ===== スマホ下部に固定する「電話・地図」ボタン ===== */
+.call-bar{display:none}
+@media (max-width:640px){
+  .contact{padding:20px 0 24px}
+  .contact-wrap{padding:0 16px;gap:14px}
+  .contact-card{flex-basis:100%;padding:20px 18px}
+  .contact-map{flex-basis:100%}
+  .contact-map iframe{flex:none;height:220px;min-height:0}
+  body{padding-bottom:72px}
+  .call-bar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#FBF7EF;border-top:1px solid #E6DCC8}
+  .call-bar a{flex:1;text-align:center;padding:10px 0;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid #4F5C41;color:#4F5C41}
+  .call-bar a:first-child{flex:1.6;background:#4F5C41;color:#FFFFFF}
+}
